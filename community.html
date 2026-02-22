@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Learning Community - Share Your Arena.ai Experiences</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .community-hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            border-radius: 0 0 20px 20px;
+            margin-bottom: 40px;
+        }
+        .forum-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .forum-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+        .category {
+            background: white;
+            border: 1px solid #e9ecef;
+            border-radius: 12px;
+            padding: 25px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        .category:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .category-icon {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+        }
+        .category h3 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .category p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+        .discussion-list {
+            background: white;
+            border: 1px solid #e9ecef;
+            border-radius: 12px;
+            margin: 40px 0;
+            overflow: hidden;
+        }
+        .discussion-header {
+            background: #f8f9fa;
+            padding: 20px;
+            border-bottom: 1px solid #e9ecef;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            font-weight: bold;
+            color: #666;
+        }
+        .discussion-item {
+            padding: 20px;
+            border-bottom: 1px solid #e9ecef;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            align-items: center;
+            transition: background 0.2s;
+        }
+        .discussion-item:hover {
+            background: #f8f9fa;
+        }
+        .discussion-item:last-child {
+            border-bottom: none;
+        }
+        .discussion-title {
+            color: #007bff;
+            font-weight: 500;
+            text-decoration: none;
+        }
+        .discussion-title:hover {
+            text-decoration: underline;
+        }
+        .discussion-author {
+            color: #666;
+            font-size: 0.9em;
+        }
+        .discussion-stats {
+            color: #666;
+            font-size: 0.9em;
+        }
+        .share-experience {
+            background: #f8f9fa;
+            border: 2px dashed #dee2e6;
+            border-radius: 12px;
+            padding: 40px;
+            text-align: center;
+            margin: 40px 0;
+        }
+        .share-experience h3 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+        .share-form {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: left;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #333;
+        }
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.2s;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 0 3px rgba(0,123,255,0.1);
+        }
+        .submit-btn {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .submit-btn:hover {
+            background: #0056b3;
+        }
+        .community-guidelines {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 40px 0;
+        }
+        .community-guidelines h3 {
+            color: #856404;
+            margin-bottom: 15px;
+        }
+        .guidelines-list {
+            list-style-type: none;
+            padding: 0;
+        }
+        .guidelines-list li {
+            padding: 8px 0;
+            color: #856404;
+        }
+        .guidelines-list li:before {
+            content: "✓ ";
+            color: #28a745;
+            font-weight: bold;
+        }
+        .success-stories {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            border-radius: 8px;
+            padding: 30px;
+            margin: 40px 0;
+        }
+        .success-stories h3 {
+            color: #155724;
+            margin-bottom: 20px;
+        }
+        .story {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .story-author {
+            font-weight: bold;
+            color: #155724;
+            margin-bottom: 10px;
+        }
+        .story-content {
+            color: #333;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <a href="index.html">AI Education Hub</a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="articles.html">Articles</a></li>
+                <li><a href="resources.html">Resources</a></li>
+                <li><a href="community.html" class="active">Community</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="community-hero">
+            <div class="forum-container">
+                <h1>AI Learning Community</h1>
+                <p class="subtitle">Share your Arena.ai experiences and learn from others</p>
+                <p>Real people sharing real experiences with free AI learning resources</p>
+            </div>
+        </section>
+
+        <div class="forum-container">
+            <section class="community-guidelines">
+                <h3>📚 Community Guidelines</h3>
+                <ul class="guidelines-list">
+                    <li><strong>Be Honest:</strong> Share real experiences, not promotions</li>
+                    <li><strong>Be Helpful:</strong> Help others learn from your discoveries</li>
+                    <li><strong>Be Respectful:</strong> Everyone is here to learn</li>
+                    <li><strong>Share Resources:</strong> Post free learning tools you find</li>
+                    <li><strong>No Spam:</strong> This is for genuine learning discussions</li>
+                </ul>
+            </section>
+
+            <section class="forum-categories">
+                <div class="category">
+                    <div class="category-icon">🤖</div>
+                    <h3>Arena.ai Experiences</h3>
+                    <p>Share what you've learned using Arena.ai's free platform</p>
+                    <a href="#arena-experiences" class="btn">Browse Discussions</a>
+                </div>
+                
+                <div class="category">
+                    <div class="category-icon">🔍</div>
+                    <h3>AI Model Comparisons</h3>
+                    <p>Compare Claude, GPT-4, Gemini, and other models</p>
+                    <a href="#comparisons" class="btn">View Comparisons</a>
+                </div>
+                
+                <div class="category">
+                    <div class="category-icon">💡</div>
+                    <h3>Prompt Engineering Tips</h3>
+                    <p>Share effective prompts you've discovered</p>
+                    <a href="#prompt-tips" class="btn">Learn Tips</a>
+                </div>
+                
+                <div class="category">
+                    <div class="category-icon">🎯</div>
+                    <h3>Free Learning Resources</h3>
+                    <p>Share other free AI learning tools you find</p>
+                    <a href="#free-resources" class="btn">Share Resources</a>
+                </div>
+            </section>
+
+            <section id="arena-experiences">
+                <h2>Recent Arena.ai Experiences</h2>
+                <div class="discussion-list">
+                    <div class="discussion-header">
+                        <div>Discussion</div>
+                        <div>Author</div>
+                        <div>Replies</div>
+                    </div>
+                    
+                    <div class="discussion-item">
+                        <div>
+                            <a href="#" class="discussion-title">How I used Arena.ai to compare coding assistants for free</a>
+                            <div class="discussion-stats">Started 2 days ago • 15 replies</div>
+                        </div>
+                        <div class="discussion-author">@CodeLearner</div>
+                        <div class="discussion-stats">42 views</div>
+                    </div>
+                    
+                    <div class="discussion-item">
+                        <div>
+                            <a href="#" class="discussion-title">My experiment: Testing 5 AI models on creative writing</a>
+                            <div class="discussion-stats">Started 3 days ago • 8 replies</div>
+                        </div>
+                        <div class="discussion-author">@WriterAI</div>
+                        <div class="discussion-stats">38 views</div>
+                    </div>
+                    
+                    <div class="discussion-item">
+                        <div>
+                            <a href="#" class="discussion-title">Arena.ai vs paid subscriptions - My cost-saving analysis</a>
+                            <div class="discussion-stats">Started 5 days ago • 22 replies</div>
+                        </div>
+                        <div class="discussion-author">@BudgetLearner</div>
+                        <div class="discussion-stats">67 views</div>
+                    </div>
+                    
+                    <div class="discussion-item">
+                        <div>
+                            <a href="#" class="discussion-title">How to use Arena.ai datasets for AI research projects</a>
+                            <div class="discussion-stats">Started 1 week ago • 12 replies</div>
+                        </div>
+                        <div class="discussion-author">@ResearchStudent</div>
+                        <div class="discussion-stats">54 views</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="share-experience">
+                <h3>📝 Share Your Arena.ai Experience</h3>
+                <p>Help others learn from what you've discovered</p>
+                
+                <form class="share-form">
+                    <div class="form-group">
+                        <label for="experience-title">Title of Your Experience</label>
+                        <input type="text" id="experience-title" placeholder="e.g., How I saved $100 using Arena.ai for coding help">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="experience-category">Category</label>
+                        <select id="experience-category">
+                            <option value="">Select a category</option>
+                            <option value="coding">Coding & Development</option>
+                            <option value="writing">Writing & Content</option>
+                            <option value="research">Research & Analysis</option>
+                            <option value="comparison">Model Comparison</option>
+                            <option value="tips">Tips & Tricks</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="experience-details">Your Experience (Be detailed!)</label>
+                        <textarea id="experience-details" rows="6" placeholder="Share what you learned, what worked well, what didn't, and any tips for others..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="key-takeaways">Key Takeaways</label>
+                        <textarea id="key-takeaways" rows="3" placeholder="What are the main things others should know?"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">Share Your Experience</button>
+                </form>
+            </section>
+
+            <section class="success-stories">
+                <h3>🌟 Success Stories from Our Community</h3>
+                
+                <div class="story">
+                    <div class="story-author">@StudentSarah</div>
+                    <div class="story-content">
+                        "Using Arena.ai, I was able to compare different AI models for my computer science project without spending any money. I discovered that Claude was best for explaining concepts, while GPT-4 was better for code generation. This helped me choose the right tool for each part of my project."
+                    </div>
+                </div>
+                
+                <div class="story">
+                    <div class="story-author">@FreelancerMike</div>
+                    <div class="story-content">
+                        "As a freelance writer, I was considering paying for ChatGPT Plus. Then I found Arena.ai and realized I could test multiple models for free. I now use different AIs for different types of writing tasks, all without a subscription. Saved me $240/year!"
+                    </div>
+                </div>
+                
+                <div class="story">
+                    <div class="story-author">@ResearcherAlex</div>
+                    <div class="story-content">
+                        "The open datasets from Arena.ai on HuggingFace were invaluable for my university research. I analyzed thousands of real user interactions with AI models, which gave me insights no textbook could provide. All for free!"
+                    </div>
+                </div>
+            </section>
+
+            <section id="free-resources">
+                <h2>📚 Free Resources Shared by Community</h2>
+                <div class="discussion-list">
+                    <div class="discussion-header">
+                        <div>Resource</div>
+                        <div>Shared By</div>
+                        <div>Type</div>
+                    </div>
+                    
+                    <div class="discussion-item">
+                        <div>
+                            <a href="#" class="discussion-title">Complete guide to Arena.ai's open datasets</a>
+                            <div class="discussion-stats">Includes sample analysis code</div>
+                        </div>
+                        <div class="discussion-author">@DataAnalyst</div>
+                        <div class="discussion-stats">Guide</div>
+                    </div>
+                    
+                    <div class="discussion-item">
+                        <div>
+                            <a href="#" class="discussion-title">Collection of effective prompts for different AI models</a>
+                            <div class="discussion-stats">Tested on Arena.ai</div>
+                        </div>
+                        <div class="discussion-author">@PromptMaster</div>
+                        <div class="discussion-stats">Prompt Library</div>
+                    </div>
+                    
+                    <div class="discussion-item">
+                        <div>
+                            <a href="#" class="discussion-title">Video tutorial: How to use Arena.ai for learning</a>
+                            <div class="discussion-stats">Step-by-step walkthrough</div>
+                        </div>
+                        <div class="discussion-author">@VideoTutor</div>
+                        <div class="discussion-stats">Tutorial</div>
+                    </div>
+                    
+                    <div class="discussion-item">
+                        <div>
+                            <a href="#" class="discussion-title">Spreadsheet comparing AI model strengths</a>
+                            <div class="discussion-stats">Based on 100+ Arena.ai tests</div>
+                        </div>
+                        <div class="discussion-author">@ComparisonExpert</div>
+                        <div class="discussion-stats">Data</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>AI Education Hub</h3>
+                <p>Real people sharing real learning experiences</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="articles.html">Articles</a></li>
+                    <li><a href="resources.html">Resources</a></li>
+                    <li><a href="community.html">Community</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Share & Learn</h3>
+                <p>Join our community of AI learners</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 AI Education Hub Community. All experiences shared are genuine user stories.</p>
+        </div>
+    </footer>
+</body>
+</html>

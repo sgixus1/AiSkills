@@ -1,0 +1,11 @@
+﻿{
+  "name": "ai-skills-education",
+  "version": "1.0.0",
+  "description": "AI Education Website with Ad Monetization",
+  "scripts": {
+    "build": "echo 'Static site - no build needed'"
+  },
+  "keywords": ["ai", "education", "machine-learning", "data-science"],
+  "author": "AI Skills Education",
+  "license": "MIT"
+}

@@ -1,0 +1,62 @@
+{
+  "fundamentals": [
+    "Complete History of Artificial Intelligence",
+    "Machine Learning vs Deep Learning vs AI",
+    "Neural Networks: How They Actually Work",
+    "Data Science Fundamentals for AI Beginners",
+    "Mathematics for Machine Learning",
+    "Python Programming for AI Development",
+    "AI Ethics and Responsible Development",
+    "Types of AI: ANI, AGI, and ASI Explained",
+    "AI in Everyday Life: Real-World Applications",
+    "Future of Artificial Intelligence"
+  ],
+  "tutorials": [
+    "Building Your First Machine Learning Model",
+    "Image Classification with Convolutional Neural Networks",
+    "Natural Language Processing with Transformers",
+    "Time Series Forecasting with LSTM Networks",
+    "Recommendation Systems: From Theory to Practice",
+    "Chatbot Development with Python and NLP",
+    "Computer Vision Projects for Beginners",
+    "Reinforcement Learning: Hands-On Tutorial",
+    "Data Visualization for AI Projects",
+    "Model Deployment: From Notebook to Production"
+  ],
+  "projects": [
+    "Spam Email Classifier: End-to-End Project",
+    "Stock Price Predictor with Machine Learning",
+    "Image Caption Generator using Deep Learning",
+    "Fake News Detection with NLP",
+    "Customer Churn Prediction for Businesses",
+    "Medical Diagnosis Assistant with AI",
+    "Automatic Essay Grader for Education",
+    "Fraud Detection System for Finance",
+    "Self-Driving Car Simulation",
+    "AI-Powered Game Bot"
+  ],
+  "tools": [
+    "TensorFlow vs PyTorch: Complete Comparison 2026",
+    "Best AI Development Environments and IDEs",
+    "Cloud AI Platforms: AWS vs Google Cloud vs Azure",
+    "Free AI Tools for Students and Researchers",
+    "AI Hardware Guide: GPUs, TPUs, and Specialized Chips",
+    "AI Dataset Sources and Collection Methods",
+    "AI Research Paper Reading and Understanding Guide",
+    "AI Conferences, Events, and Communities",
+    "AI Certification Programs and Courses Review",
+    "Essential AI Books by Skill Level"
+  ],
+  "career": [
+    "AI Career Paths: Jobs, Salaries, and Skills",
+    "Building an AI Portfolio That Gets You Hired",
+    "AI Interview Preparation Guide",
+    "Freelance AI Projects: How to Get Started",
+    "AI Research Careers: Academia vs Industry",
+    "AI Product Management: Complete Guide",
+    "AI Ethics and Policy Careers",
+    "AI Education and Training Careers",
+    "Remote AI Jobs: How to Find and Land Them",
+    "AI Career Transition Guide for Non-Tech Professionals"
+  ]
+}

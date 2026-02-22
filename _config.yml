@@ -1,0 +1,4 @@
+﻿name: ai-skills-education
+production_branch: main
+build_command: echo "Static site - no build needed"
+output_dir: .

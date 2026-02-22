@@ -1,0 +1,106 @@
+{
+  "metadata": {
+    "title": "Python for AI Beginners",
+    "slug": "python-for-ai-beginners",
+    "category": "tutorials",
+    "target_word_count": 2500,
+    "created_date": "2026-02-22T05:43:49.368070",
+    "status": "outline",
+    "reading_time": "12 minutes",
+    "difficulty": "intermediate"
+  },
+  "seo": {
+    "meta_description": "Learn about python for ai beginners. Comprehensive guide with examples, code, and practical applications.",
+    "primary_keyword": "Python for AI Beginners",
+    "secondary_keywords": [
+      "artificial intelligence",
+      "machine learning",
+      "ai education"
+    ],
+    "h1": "Python for AI Beginners",
+    "url_slug": "/articles/python-for-ai-beginners.html"
+  },
+  "outline": {
+    "introduction": {
+      "length": "150-200 words",
+      "content": [
+        "Hook: Why this topic matters",
+        "Brief overview of what will be covered",
+        "What the reader will learn"
+      ]
+    },
+    "sections": [
+      {
+        "heading": "Understanding the Basics",
+        "subheadings": [
+          "Key Concepts",
+          "How It Works",
+          "Why It Matters"
+        ],
+        "length": "400-500 words",
+        "content_ideas": []
+      },
+      {
+        "heading": "Technical Details and Implementation",
+        "subheadings": [
+          "Step-by-Step Process",
+          "Code Examples",
+          "Best Practices"
+        ],
+        "length": "400-500 words",
+        "content_ideas": []
+      },
+      {
+        "heading": "Real-World Applications",
+        "subheadings": [
+          "Industry Use Cases",
+          "Practical Examples",
+          "Case Studies"
+        ],
+        "length": "400-500 words",
+        "content_ideas": []
+      },
+      {
+        "heading": "Getting Started Guide",
+        "subheadings": [
+          "Prerequisites",
+          "Learning Path",
+          "Resources"
+        ],
+        "length": "300-400 words",
+        "content_ideas": []
+      }
+    ],
+    "conclusion": {
+      "length": "150-200 words",
+      "content": [
+        "Summary of key points",
+        "Next steps for the reader",
+        "Call to action"
+      ]
+    }
+  },
+  "visual_elements": {
+    "required": [
+      "header_image",
+      "at_least_2_diagrams",
+      "code_snippets"
+    ],
+    "optional": [
+      "comparison_table",
+      "infographic",
+      "interactive_element"
+    ]
+  },
+  "resources": {
+    "internal_links": [
+      "/articles/article-1.html",
+      "/articles/article-2.html"
+    ],
+    "external_references": [
+      "https://arxiv.org/",
+      "https://github.com/"
+    ],
+    "further_reading": []
+  }
+}
