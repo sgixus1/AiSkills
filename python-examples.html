@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Coding Examples for AI Learning</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .content-hero {
+            background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            border-radius: 0 0 20px 20px;
+            margin-bottom: 40px;
+        }
+        
+        .content-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .code-examples {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+        
+        .code-card {
+            background: white;
+            border: 1px solid #e9ecef;
+            border-radius: 12px;
+            padding: 25px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        
+        .code-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .code-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .code-header h3 {
+            color: #333;
+            margin: 0;
+        }
+        
+        .code-language {
+            background: #4CAF50;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.9em;
+        }
+        
+        .code-description {
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .code-block {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+        
+        .code-block pre {
+            margin: 0;
+            white-space: pre-wrap;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+        
+        .btn:hover {
+            background: #388E3C;
+        }
+        
+        .btn-secondary {
+            background: #e9ecef;
+            color: #333;
+        }
+        
+        .btn-secondary:hover {
+            background: #dee2e6;
+        }
+        
+        .difficulty {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.8em;
+            font-weight: 600;
+            margin-right: 10px;
+        }
+        
+        .beginner {
+            background: #E8F5E9;
+            color: #2E7D32;
+        }
+        
+        .intermediate {
+            background: #FFF3E0;
+            color: #EF6C00;
+        }
+        
+        .advanced {
+            background: #FCE4EC;
+            color: #C2185B;
+        }
+        
+        @media (max-width: 768px) {
+            .code-examples {
+                grid-template-columns: 1fr;
+            }
+            
+            .content-hero {
+                padding: 40px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="content-container header-content">
+            <a href="index.html" class="logo">AI<span>Skills</span>.is-a.dev</a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="articles/article-1.html">AI Basics</a></li>
+                    <li><a href="articles/article-2.html">Machine Learning</a></li>
+                    <li><a href="articles/article-3.html">Deep Learning</a></li>
+                    <li><a href="articles/article-4.html">AI Tools</a></li>
+                    <li><a href="articles/article-5.html">Career Guide</a></li>
+                    <li><a href="python-examples.html">Python Examples</a></li>
+                    <li><a href="community.html">Community</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Content Hero -->
+    <section class="content-hero">
+        <div class="content-container">
+            <h1>Python Coding Examples for AI Learning</h1>
+            <p>Practical Python code created by AI Education Hub - Learn by doing</p>
+            <p><strong>All code examples are created by us, not by users</strong></p>
+        </div>
+    </section>
+
+    <div class="content-container">
+        <!-- Introduction -->
+        <section class="code-card">
+            <h2>Why Python for AI?</h2>
+            <div class="code-description">
+                <p>Python is the most popular language for AI and machine learning because:</p>
+                <ul>
+                    <li><strong>Simple syntax</strong> - Easy to learn and read</li>
+                    <li><strong>Rich ecosystem</strong> - Libraries like TensorFlow, PyTorch, scikit-learn</li>
+                    <li><strong>Community support</strong> - Largest AI developer community</li>
+                    <li><strong>Cross-platform</strong> - Works on Windows, Mac, Linux</li>
+                    <li><strong>Free and open source</strong> - No licensing costs</li>
+                </ul>
+                <p>These examples are created by our team to help you learn AI through practical coding.</p>
+            </div>
+        </section>
+
+        <!-- Code Examples Grid -->
+        <section class="code-examples">
+            <!-- Example 1: Basic Python Setup -->
+            <div class="code-card">
+                <div class="code-header">
+                    <h3>1. Python Environment Setup</h3>
+                    <span class="difficulty beginner">Beginner</span>
+                </div>
+                <div class="code-description">
+                    <p>Set up Python for AI development with essential libraries.</p>
+                </div>
+                <div class="code-block">
+                    <pre># Install Python and essential AI libraries
+# Run these commands in your terminal
+
+# 1. Install Python (if not installed)
+# Download from python.org
+
+# 2. Install pip (Python package manager)
+python -m ensurepip --upgrade
+
+# 3. Install essential AI libraries
+pip install numpy pandas matplotlib scikit-learn
+
+# 4. Install deep learning frameworks
+pip install tensorflow keras pytorch
+
+# 5. Verify installation
+python -c "import numpy; print('NumPy version:', numpy.__version__)"
+python -c "import pandas; print('Pandas version:', pandas.__version__)"
+python -c "import sklearn; print('scikit-learn version:', sklearn.__version__)"</pre>
+                </div>
+                <a href="#setup" class="btn">Download Setup Script</a>
+            </div>
+
+            <!-- Example 2: Your First Neural Network -->
+            <div class="code-card">
+                <div class="code-header">
+                    <h3>2. Your First Neural Network</h3>
+                    <span class="difficulty beginner">Beginner</span>
+                </div>
+                <div class="code-description">
+                    <p>Create a simple neural network to recognize handwritten digits (MNIST dataset).</p>
+                </div>
+                <div class="code-block">
+                    <pre>import tensorflow as tf
+from tensorflow import keras
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Load MNIST dataset
+mnist = keras.datasets.mnist
+(train_images, train_labels), (test_images, test_labels) = mnist.load_data()
+
+# Normalize pixel values to [0, 1]
+train_images = train_images / 255.0
+test_images = test_images / 255.0
+
+# Build the neural network model
+model = keras.Sequential([
+    keras.layers.Flatten(input_shape=(28, 28)),  # Input layer
+    keras.layers.Dense(128, activation='relu'),  # Hidden layer
+    keras.layers.Dense(10, activation='softmax') # Output layer (10 digits)
+])
+
+# Compile the model
+model.compile(optimizer='adam',
+              loss='sparse_categorical_crossentropy',
+              metrics=['accuracy'])
+
+# Train the model
+model.fit(train_images, train_labels, epochs=5)
+
+# Evaluate the model
+test_loss, test_acc = model.evaluate(test_images, test_labels)
+print(f'Test accuracy: {test_acc:.2%}')
+
+# Make predictions
+predictions = model.predict(test_images)
+print(f'Prediction for first test image: {np.argmax(predictions[0])}')</pre>
+                </div>
+                <a href="#neural-network" class="btn">Run This Code</a>
+            </div>
+
+            <!-- Example 3: Data Visualization -->
+            <div class="code-card">
+                <div class="code-header">
+                    <h3>3. AI Data Visualization</h3>
+                    <span class="difficulty intermediate">Intermediate</span>
+                </div>
+                <div class="code-description">
+                    <p>Visualize AI model performance and data patterns with Matplotlib.</p>
+                </div>
+                <div class="code-block">
+                    <pre>import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.datasets import make_classification
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import confusion_matrix, classification_report
+import seaborn as sns
+
+# Generate sample data
+X, y = make_classification(n_samples=1000, n_features=20, n_classes=2, random_state=42)
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+# Train a model
+model = LogisticRegression()
+model.fit(X_train, y_train)
+
+# Make predictions
+y_pred = model.predict(X_test)
+
+# Create visualization figure
+fig, axes = plt.subplots(2, 2, figsize=(12, 10))
+
+# 1. Confusion Matrix
+cm = confusion_matrix(y_test, y_pred)
+sns.heatmap(cm, annot=True, fmt='d', cmap='Blues', ax=axes[0, 0])
+axes[0, 0].set_title('Confusion Matrix')
+axes[0, 0].set_xlabel('Predicted')
+axes[0, 0].set_ylabel('Actual')
+
+# 2. Feature Importance
+feature_importance = np.abs(model.coef_[0])
+axes[0, 1].barh(range(len(feature_importance)), feature_importance)
+axes[0, 1].set_title('Feature Importance')
+axes[0, 1].set_xlabel('Importance')
+axes[0, 1].set_ylabel('Feature Index')
+
+# 3. Prediction Distribution
+axes[1, 0].hist(y_pred, bins=20, alpha=0.7, label='Predictions')
+axes[1, 0].hist(y_test, bins=20, alpha=0.7, label='Actual')
+axes[1, 0].set_title('Prediction vs Actual Distribution')
+axes[1, 0].set_xlabel('Class')
+axes[1, 0].set_ylabel('Count')
+axes[1, 0].legend()
+
+# 4. Model Accuracy Over Time (simulated)
+epochs = range(1, 11)
+train_acc = [0.65, 0.72, 0.78, 0.82, 0.85, 0.87, 0.89, 0.90, 0.91, 0.92]
+test_acc = [0.63, 0.70, 0.76, 0.80, 0.82, 0.84, 0.85, 0.86, 0.87, 0.87]
+axes[1, 1].plot(epochs, train_acc, 'b-', label='Training Accuracy')
+axes[1, 1].plot(epochs, test_acc, 'r-', label='Test Accuracy')
+axes[1, 1].set_title('Model Accuracy Over Time')
+axes[1, 1].set_xlabel('Epoch')
+axes[1, 1].set_ylabel('Accuracy')
+axes[1, 1].legend()
+
+plt.tight_layout()
+plt.show()</pre>
+                </div>
+                <a href="#visualization" class="btn">View Visualization</a>
+            </div>
+
+            <!-- Example 4: Natural Language Processing -->
+            <div class="code-card">
+                <div class="code-header">
+                    <h3>4. Text Classification with NLP</h3>
+                    <span class="difficulty intermediate">Intermediate</span>
+                </div>
+                <div class="code-description">
+                    <p>Classify text data using natural language processing techniques.</p>
+                </div>
+                <div class="code-block">
+                    <pre>import pandas as pd
+import numpy as np
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.model_selection import train_test_split
+from sklearn.naive_bayes import MultinomialNB
+from sklearn.metrics import accuracy_score, classification_report
+import nltk
+from nltk.corpus import stopwords
+from nltk.tokenize import word_tokenize
+import string
+
+# Download NLTK data (first time only)
+nltk.download('punkt')
+nltk.download('stopwords')
+
+# Sample text data
+data = {
+    'text': [
+        'I love this product! It works perfectly.',
+        'This is the worst purchase I have ever made.',
+        'The service was excellent and very helpful.',
+        'Terrible customer support, would not recommend.',
+        'Great quality and fast delivery.',
+        'Poor quality, broke after one week.',
+        'Amazing experience, will buy again.',
+        'Waste of money, completely useless.'
+    ],
+    'sentiment': ['positive', 'negative', 'positive', 'negative', 
+                  'positive', 'negative', 'positive', 'negative']
+}
+
+df = pd.DataFrame(data)
+
+# Text preprocessing function
+def preprocess_text(text):
+    # Convert to lowercase
+    text = text.lower()
+    
+    # Remove punctuation
+    text = text.translate(str.maketrans('', '', string.punctuation))
+    
+    # Tokenize
+    tokens = word_tokenize(text)
+    
+    # Remove stopwords
+    stop_words = set(stopwords.words('english'))
+    tokens = [word for word in tokens if word not in stop_words]
+    
+    return ' '.join(tokens)
+
+# Apply preprocessing
+df['processed_text'] = df['text'].apply(preprocess_text)
+
+# Convert text to numerical features
+vectorizer = TfidfVectorizer(max_features=1000)
+X = vectorizer.fit_transform(df['processed_text'])
+y = df['sentiment']
+
+# Split data
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=42)
+
+# Train model
+model = MultinomialNB()
+model.fit(X_train, y_train)
+
+# Make predictions
+y_pred = model.predict(X_test)
+
+# Evaluate
+accuracy = accuracy_score(y_test, y_pred)
+print(f'Accuracy: {accuracy:.2%}')
+print('\nClassification Report:')
+print(classification_report(y_test, y_pred))
+
+# Test with new text
+new_texts = [
+    'This is absolutely fantastic!',
+    'I am very disappointed with this.',
+    'Good product but could be better.'
+]
+
+for text in new_texts:
+    processed = preprocess_text(text)
+    vectorized = vectorizer.transform([processed])
+    prediction = model.predict(vectorized)[0]
+    print(f'\nText: "{text}"')
+    print(f'Predicted sentiment: {prediction}')</pre>
+                </div>
+                <a href="#nlp" class="btn">Try NLP Model</a>
+            </div>
+
+            <!-- Example 5: Image Classification -->
+            <div class="code-card">
+                <div class="code-header">
+                    <h3>5. Image Classification with CNN</h3>
+                    <span class="difficulty advanced">Advanced</span>
+                </div>
+                <div class="code-description">
+                    <p>Build a convolutional neural network for image classification.</p>
+                </div>
+                <div class="code-block">
+                    <pre>import tensorflow as tf
+from tensorflow import keras
+from tensorflow.keras import layers
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Load CIFAR-10 dataset (small images for faster training)
+(x_train, y_train), (x_test, y_test) = keras.datasets.cifar10.load_data()
+
+# Normalize pixel values
+x_train = x_train.astype('float32') / 255.0
+x_test = x_test.astype('float32') / 255.0
+
+# Convert labels to one-hot encoding
+num_classes = 10
+y_train = keras.utils.to_categorical(y_train, num_classes)
+y_test = keras.utils.to_categorical(y_test, num_classes)
+
+# Build CNN model
+model = keras.Sequential([
+    # Convolutional layers
+    layers.Conv2D(32, (3, 3), activation='relu', padding='same', input_shape=(32, 32, 3)),
+    layers.MaxPooling2D((2, 2)),
+    layers.Conv2D(64, (3, 3), activation='relu', padding='same'),
+    layers.MaxPooling2D((2, 2)),
+    layers.Conv2D(128, (3, 3), activation='relu', padding='same'),
+    
+    # Flatten and dense layers
+    layers.Flatten(),
+    layers.Dense(128, activation='relu'),
+    layers.Dropout(0.5),
+    layers.Dense(num_classes, activation='softmax')
+])
+
+# Compile model
+model.compile(optimizer='adam',
+              loss='categorical_crossentropy',
+              metrics=['accuracy'])
+
+# Train model
+history = model.fit(x_train, y_train,
+                    batch_size=64,
+                    epochs=10,
+                    validation_split=0.2,
+                    verbose=1)
+
+# Evaluate model
+test_loss, test_acc = model.evaluate(x_test, y_test, verbose=0)
+print(f'Test accuracy: {test_acc:.2%}')
+
+# Plot training history
+fig, axes = plt.subplots(1, 2, figsize=(12, 4))
+
+axes[0].plot(history.history['accuracy'], label='Training Accuracy')
+axes[0].plot(history.history['val_accuracy'], label='Validation Accuracy')
+axes[0].set_title('Model Accuracy')
+axes[0].set_xlabel('Epoch')
+axes[0].set_ylabel('Accuracy')
+axes[0].legend()
+
+axes[1].plot(history.history['loss'], label='Training Loss')
+axes[1].plot(history.history['val_loss'], label='Validation Loss')
+axes[1].set_title('Model Loss')
+axes[1].set_xlabel('Epoch')
+axes[1].set_ylabel('Loss')
+axes[1].legend()
+
+plt.tight_layout()
+plt.show()
+
+# Make predictions
+predictions = model.predict(x_test[:5])
+class_names = ['airplane', 'automobile', 'bird', 'cat', 'deer',
+               'dog', 'frog', 'horse', 'ship', 'truck']
+
+for i in range(5):
+    predicted_class = np.argmax(predictions[i])
+    true_class = np.argmax(y_test[i])
+    print(f'Image {i+1}: Predicted = {class_names[predicted_class]}, Actual = {class_names[true_class]}')</pre>
+                </div>
+                <a href="#cnn" class="btn">Train CNN Model</a>
+            </div>
+        </section>
+
+        <!-- Download Section -->
+        <section class="code-card">
+            <h2>Download All Examples</h2>
+            <div class="code-description">
+                <p>Get all Python code examples as downloadable files:</p>
+                <ul>
+                    <li><strong>Complete Python AI Starter Kit</strong> - All examples in one package</li>
+                    <li><strong>Jupyter Notebooks</strong> - Interactive notebooks with explanations</li>
+                    <li><strong>Requirements.txt</strong> - All dependencies listed</li>
+                    <li><strong>Dataset samples</strong> - Small datasets for practice</li>
+                </ul>
+            </div>
+            <div style="display: flex; gap: 15px; margin-top: 20px;">
+                <a href="#" class="btn">📥 Download Starter Kit</a>
+                <a href="#" class="btn btn-secondary">📚 View Documentation</a>
+            </div>
+        </section>
+
+        <!-- Next Steps -->
+        <section class="code-card">
+            <h2>What to Learn Next</h2>
+            <div class="code-description">
+                <p>After mastering these examples, continue with:</p>
+                <div class="code-examples" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); margin: 20px 0;">
+                    <div style="background: #E8F5E9; padding: 15px; border-radius: 8px;">
+                        <h4 style="margin-top: 0;">🧠 Advanced ML</h4>
+                        <p>Ensemble methods, reinforcement learning, time series analysis</p>
+                    </div>
+                    <div style="background: #E3F2FD; padding: 15px; border-radius: 8px;">
+                        <h4 style="margin-top: 0;">🤖 Deep Learning</h4>
+                        <p>Transformers, GANs, Autoencoders, Transfer learning</p>
+                    </div>
+                    <div style="background: #F3E5F5; padding: 15px; border-radius: 8px;">
+                        <h4 style="margin-top: 0;">🚀 Deployment</h4>
+                        <p>Model serving, APIs, Docker, cloud deployment</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="content-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>AI Education Hub</h3>
+                    <p><strong>Created by:</strong> AI Education Hub Team</p>
+                    <p><strong>Content created by us</strong> for your learning journey</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Python Resources</h3>
+                    <ul>
+                        <li><a href="#">Python Documentation</a></li>
+                        <li><a href="#">TensorFlow Tutorials</a></li>
+                        <li><a href="#">PyTorch Examples</a></li>
+                        <li><a href="#">scikit-learn Guides</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Learning Path</h3>
+                    <ul>
+                        <li>1. Python Basics</li>
+                        <li>2. Data Science</li>
+                        <li>3. Machine Learning</li>
+                        <li>4. Deep Learning</li>
+                        <li>5. AI Projects</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2026 AI Education Hub - Python Examples</p>
+                <p><strong>All code examples created by our team</strong></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                if (this.getAttribute('href') === '#') return;
+                
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Copy code functionality
+        document.querySelectorAll('.code-block').forEach(block => {
+            const copyButton = document.createElement('button');
+            copyButton.textContent = 'Copy Code';
+            copyButton.style.cssText = `
+                background: #4CAF50;
+                color: white;
+                border: none;
+                padding: 5px 10px;
+                border-radius: 4px;
+                cursor: pointer;
+                font-size: 0.8em;
+                margin-top: 10px;
+            `;
+            
+            copyButton.addEventListener('click', function() {
+                const code = block.querySelector('pre').textContent;
+                navigator.clipboard.writeText(code).then(() => {
+                    const originalText = this.textContent;
+                    this.textContent = 'Copied!';
+                    this.style.background = '#2E7D32';
+                    
+                    setTimeout(() => {
+                        this.textContent = originalText;
+                        this.style.background = '#4CAF50';
+                    }, 2000);
+                });
+            });
+            
+            block.appendChild(copyButton);
+        });
+    </script>
+</body>
+</html>

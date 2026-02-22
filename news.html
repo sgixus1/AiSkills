@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>News & Updates - AI Education Hub</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .news-hero {
+            background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            border-radius: 0 0 20px 20px;
+            margin-bottom: 40px;
+        }
+        
+        .news-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+        
+        .news-card {
+            background: white;
+            border: 1px solid #e9ecef;
+            border-radius: 12px;
+            padding: 25px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .news-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+        
+        .news-header h3 {
+            color: #333;
+            margin: 0;
+            flex: 1;
+        }
+        
+        .news-date {
+            background: #2196F3;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            white-space: nowrap;
+            margin-left: 15px;
+        }
+        
+        .news-category {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.8em;
+            font-weight: 600;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .update {
+            background: #E3F2FD;
+            color: #1976D2;
+        }
+        
+        .tutorial {
+            background: #E8F5E9;
+            color: #2E7D32;
+        }
+        
+        .research {
+            background: #FFF3E0;
+            color: #EF6C00;
+        }
+        
+        .announcement {
+            background: #FCE4EC;
+            color: #C2185B;
+        }
+        
+        .news-content {
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .news-highlights {
+            background: #f8f9fa;
+            border-left: 4px solid #2196F3;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #2196F3;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+        
+        .btn:hover {
+            background: #1976D2;
+        }
+        
+        .btn-secondary {
+            background: #e9ecef;
+            color: #333;
+        }
+        
+        .btn-secondary:hover {
+            background: #dee2e6;
+        }
+        
+        .author-badge {
+            display: inline-flex;
+            align-items: center;
+            background: #f8f9fa;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 15px;
+        }
+        
+        .author-badge::before {
+            content: "👤";
+            margin-right: 5px;
+        }
+        
+        @media (max-width: 768px) {
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .news-hero {
+                padding: 40px 20px;
+            }
+            
+            .news-header {
+                flex-direction: column;
+            }
+            
+            .news-date {
+                margin-left: 0;
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="news-container header-content">
+            <a href="index.html" class="logo">AI<span>Skills</span>.is-a.dev</a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="news.html">News</a></li>
+                    <li><a href="articles/article-1.html">AI Basics</a></li>
+                    <li><a href="articles/article-2.html">Machine Learning</a></li>
+                    <li><a href="articles/article-3.html">Deep Learning</a></li>
+                    <li><a href="articles/article-4.html">AI Tools</a></li>
+                    <li><a href="articles/article-5.html">Career Guide</a></li>
+                    <li><a href="python-examples.html">Python Examples</a></li>
+                    <li><a href="community.html">Community</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- News Hero -->
+    <section class="news-hero">
+        <div class="news-container">
+            <h1>News & Updates</h1>
+            <p>Latest developments and content updates from AI Education Hub</p>
+            <p><strong>All content created by our team - Stay informed!</strong></p>
+        </div>
+    </section>
+
+    <div class="news-container">
+        <!-- Latest News -->
+        <section>
+            <h2 style="margin-bottom: 30px;">Latest Updates</h2>
+            
+            <div class="news-grid">
+                <!-- News 1: Python Examples Launch -->
+                <div class="news-card">
+                    <div class="news-header">
+                        <h3>🚀 Python Coding Examples Section Launched</h3>
+                        <span class="news-date">Today</span>
+                    </div>
+                    <span class="news-category tutorial">Tutorial</span>
+                    <span class="news-category update">Update</span>
+                    
+                    <div class="news-content">
+                        <p>We've launched a comprehensive Python coding examples section with practical AI code that you can run immediately.</p>
+                        
+                        <div class="news-highlights">
+                            <p><strong>What's included:</strong></p>
+                            <ul>
+                                <li>5 complete Python examples with code</li>
+                                <li>Beginner to advanced difficulty levels</li>
+                                <li>Neural networks, NLP, image classification</li>
+                                <li>Downloadable starter kit</li>
+                            </ul>
+                        </div>
+                        
+                        <p>All code is created by our team and tested to work. No API credits needed - just copy and run!</p>
+                    </div>
+                    
+                    <div class="author-badge">Created by: AI Education Hub Team</div>
+                    <a href="python-examples.html" class="btn">View Python Examples</a>
+                </div>
+
+                <!-- News 2: Forum Restructuring -->
+                <div class="news-card">
+                    <div class="news-header">
+                        <h3>🔄 Community Forum Restructured</h3>
+                        <span class="news-date">Today</span>
+                    </div>
+                    <span class="news-category update">Update</span>
+                    <span class="news-category announcement">Announcement</span>
+                    
+                    <div class="news-content">
+                        <p>We've completely restructured our community forum based on user feedback and proper forum research.</p>
+                        
+                        <div class="news-highlights">
+                            <p><strong>New structure:</strong></p>
+                            <ul>
+                                <li>Proper forum categories (not content sections)</li>
+                                <li>Clear separation: We create content, users discuss</li>
+                                <li>Better user experience</li>
+                                <li>Mobile-responsive design</li>
+                            </ul>
+                        </div>
+                        
+                        <p>The forum is now a place for discussion, while we continue creating the educational content.</p>
+                    </div>
+                    
+                    <div class="author-badge">Created by: AI Education Hub Team</div>
+                    <a href="community.html" class="btn">Visit Community Forum</a>
+                </div>
+
+                <!-- News 3: AI Basics Article Update -->
+                <div class="news-card">
+                    <div class="news-header">
+                        <h3>📚 AI Basics Article Expanded</h3>
+                        <span class="news-date">Yesterday</span>
+                    </div>
+                    <span class="news-category tutorial">Tutorial</span>
+                    <span class="news-category research">Research</span>
+                    
+                    <div class="news-content">
+                        <p>Our "AI Basics Explained" article has been significantly expanded with more examples and practical applications.</p>
+                        
+                        <div class="news-highlights">
+                            <p><strong>New content added:</strong></p>
+                            <ul>
+                                <li>Real-world AI applications</li>
+                                <li>Common misconceptions clarified</li>
+                                <li>Beginner-friendly explanations</li>
+                                <li>Interactive examples</li>
+                            </ul>
+                        </div>
+                        
+                        <p>Perfect for absolute beginners who want to understand AI without technical jargon.</p>
+                    </div>
+                    
+                    <div class="author-badge">Created by: AI Education Hub Team</div>
+                    <a href="articles/article-1.html" class="btn">Read AI Basics</a>
+                </div>
+
+                <!-- News 4: Machine Learning Guide -->
+                <div class="news-card">
+                    <div class="news-header">
+                        <h3>🧠 Complete Machine Learning Guide</h3>
+                        <span class="news-date">2 days ago</span>
+                    </div>
+                    <span class="news-category tutorial">Tutorial</span>
+                    <span class="news-category research">Research</span>
+                    
+                    <div class="news-content">
+                        <p>We've published a comprehensive machine learning guide covering algorithms, applications, and implementation.</p>
+                        
+                        <div class="news-highlights">
+                            <p><strong>Topics covered:</strong></p>
+                            <ul>
+                                <li>Supervised vs unsupervised learning</li>
+                                <li>Popular ML algorithms explained</li>
+                                <li>Model evaluation techniques</li>
+                                <li>Practical implementation tips</li>
+                            </ul>
+                        </div>
+                        
+                        <p>Includes code examples and real-world case studies to help you apply ML concepts.</p>
+                    </div>
+                    
+                    <div class="author-badge">Created by: AI Education Hub Team</div>
+                    <a href="articles/article-2.html" class="btn">Read ML Guide</a>
+                </div>
+
+                <!-- News 5: Deep Learning Series -->
+                <div class="news-card">
+                    <div class="news-header">
+                        <h3>🤖 Deep Learning Series Started</h3>
+                        <span class="news-date">3 days ago</span>
+                    </div>
+                    <span class="news-category tutorial">Tutorial</span>
+                    
+                    <div class="news-content">
+                        <p>We've started a deep learning series that will cover neural networks, CNNs, RNNs, and transformers.</p>
+                        
+                        <div class="news-highlights">
+                            <p><strong>Series roadmap:</strong></p>
+                            <ul>
+                                <li>Part 1: Neural Networks Fundamentals ✓</li>
+                                <li>Part 2: Convolutional Neural Networks</li>
+                                <li>Part 3: Recurrent Neural Networks</li>
+                                <li>Part 4: Transformers & Attention</li>
+                            </ul>
+                        </div>
+                        
+                        <p>Each part includes theory, code examples, and practical applications.</p>
+                    </div>
+                    
+                    <div class="author-badge">Created by: AI Education Hub Team</div>
+                    <a href="articles/article-3.html" class="btn">Start Deep Learning</a>
+                </div>
+
+                <!-- News 6: AI Tools Comparison -->
+                <div class="news-card">
+                    <div class="news-header">
+                        <h3>🛠️ AI Tools Comparison Guide</h3>
+                        <span class="news-date">4 days ago</span>
+                    </div>
+                    <span class="news-category research">Research</span>
+                    
+                    <div class="news-content">
+                        <p>We've created a comprehensive comparison of free vs paid AI tools to help you save money.</p>
+                        
+                        <div class="news-highlights">
+                            <p><strong>Tools compared:</strong></p>
+                            <ul>
+                                <li>Code assistants (free vs paid)</li>
+                                <li>Image generation tools</li>
+                                <li>Text generation platforms</li>
+                                <li>Development environments</li>
+                            </ul>
+                        </div>
+                        
+                        <p>Learn which free tools can replace expensive subscriptions without sacrificing quality.</p>
+                    </div>
+                    
+                    <div class="author-badge">Created by: AI Education Hub Team</div>
+                    <a href="articles/article-4.html" class="btn">Compare AI Tools</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter Signup -->
+        <section class="news-card" style="background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%); color: white;">
+            <h2 style="color: white;">📬 Stay Updated</h2>
+            <div class="news-content" style="color: rgba(255,255,255,0.9);">
+                <p>Get notified when we publish new content, tutorials, and updates.</p>
+                <p><strong>We create the content</strong> - You focus on learning!</p>
+            </div>
+            
+            <div style="display: flex; gap: 10px; margin-top: 20px;">
+                <input type="email" placeholder="Your email address" style="flex: 1; padding: 10px; border: none; border-radius: 5px;">
+                <button class="btn" style="background: white; color: #2196F3;">Subscribe</button>
+            </div>
+            
+            <p style="font-size: 0.9em; margin-top: 15px; opacity: 0.8;">
+                We respect your privacy. No spam, just useful updates.
+            </p>
+        </section>
+
+        <!-- Content Roadmap -->
+        <section class="news-card">
+            <h2>📅 Content Roadmap</h2>
+            <div class="news-content">
+                <p><strong>What we're working on next:</strong></p>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin: 20px 0;">
+                    <div style="background: #E8F5E9; padding: 15px; border-radius: 8px;">
+                        <h4 style="margin-top: 0;">🎯 This Week</h4>
+                        <ul style="margin: 10px 0 0 0; padding-left: 20px;">
+                            <li>Advanced Python examples</li>
+                            <li>ML project tutorials</li>
+                        </ul>
+                    </div>
+                    <div style="background: #E3F2FD; padding: 15px; border-radius: 8px;">
+                        <h4 style="margin-top: 0;">📈 Next Week</h4>
+                        <ul style="margin: 10px 0 0 0; padding-left: 20px;">
+                            <li>AI deployment guides</li>
+                            <li>Cloud AI services</li>
+                        </ul>
+                    </div>
+                    <div style="background: #FFF3E0; padding: 15px; border-radius: 8px;">
+                        <h4 style="margin-top: 0;">🚀 Coming Soon</h4>
+                        <ul style="margin: 10px 0 0 0; padding-left: 20px;">
+                            <li>AI ethics guide</li>
+                            <li>Career development</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <p><strong>All content created by our team</strong> - No user-generated content in educational sections.</p>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="news-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>AI Education Hub</h3>
+                    <p><strong>Content creators:</strong> Our team creates all educational content</p>
+                    <p><strong>Mission:</strong> Provide quality AI education for free</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="news.html">News</a></li>
+                        <li><a href="python-examples.html">Python Examples</a></li>
+                        <li><a href="community.html">Community Forum</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Content Policy</h3>
+                    <ul>
+                        <li>✅ We create educational content</li>
+                        <li>✅ Users discuss in forum</li>
+                        <li>✅ No API credit waste</li>
+                        <li>✅ Quality over quantity</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2026 AI Education Hub - News & Updates</p>
+                <p><strong>All news and content created by our team</strong></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                if (this.getAttribute('href') === '#') return;
+                
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Newsletter subscription
+        document.querySelector('button.btn').addEventListener('click', function() {
+            const emailInput = document.querySelector('input[type="email"]');
+            const email = emailInput.value.trim();
+            
+            if (!email || !email.includes('@')) {
+                alert('Please enter a valid email address');
+                return;
+            }
+            
+            // In a real implementation, this would send to a backend
+            alert('Thank you for subscribing! You\'ll receive updates when we publish new content.');
+            emailInput.value = '';
+        });
+    </script>
+</body>
+</html>
