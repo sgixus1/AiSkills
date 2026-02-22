@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Learning Forum - AI Education Hub</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .forum-hero {
+            background: linear-gradient(135deg, #9C27B0 0%, #7B1FA2 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            border-radius: 0 0 20px 20px;
+            margin-bottom: 40px;
+        }
+        
+        .forum-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .forum-stats {
+            background: white;
+            border: 1px solid #e9ecef;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            text-align: center;
+        }
+        
+        .stat-item {
+            padding: 15px;
+        }
+        
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #9C27B0;
+            display: block;
+        }
+        
+        .stat-label {
+            color: #666;
+            font-size: 0.9em;
+        }
+        
+        .forum-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+        
+        .forum-category {
+            background: white;
+            border: 1px solid #e9ecef;
+            border-radius: 12px;
+            padding: 25px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        
+        .forum-category:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .category-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f8f9fa;
+        }
+        
+        .category-icon {
+            background: #9C27B0;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            margin-right: 15px;
+        }
+        
+        .category-title {
+            flex: 1;
+        }
+        
+        .category-title h3 {
+            color: #333;
+            margin: 0 0 5px 0;
+        }
+        
+        .category-title p {
+            color: #666;
+            margin: 0;
+            font-size: 0.9em;
+        }
+        
+        .thread-list {
+            margin: 20px 0;
+        }
+        
+        .thread-item {
+            padding: 15px;
+            border-bottom: 1px solid #f8f9fa;
+            display: flex;
+            align-items: center;
+        }
+        
+        .thread-item:last-child {
+            border-bottom: none;
+        }
+        
+        .thread-item:hover {
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        .thread-icon {
+            margin-right: 15px;
+            color: #9C27B0;
+        }
+        
+        .thread-content {
+            flex: 1;
+        }
+        
+        .thread-title {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .thread-meta {
+            color: #666;
+            font-size: 0.9em;
+        }
+        
+        .thread-stats {
+            text-align: right;
+            min-width: 80px;
+        }
+        
+        .thread-count {
+            display: block;
+            font-weight: bold;
+            color: #9C27B0;
+        }
+        
+        .thread-label {
+            font-size: 0.8em;
+            color: #666;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #9C27B0;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+        
+        .btn:hover {
+            background: #7B1FA2;
+        }
+        
+        .btn-secondary {
+            background: #e9ecef;
+            color: #333;
+        }
+        
+        .btn-secondary:hover {
+            background: #dee2e6;
+        }
+        
+        .forum-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 30px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 12px;
+        }
+        
+        .search-box {
+            flex: 1;
+            max-width: 400px;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid #e9ecef;
+            border-radius: 5px;
+            font-size: 1em;
+        }
+        
+        .new-thread-btn {
+            background: #9C27B0;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .new-thread-btn:hover {
+            background: #7B1FA2;
+        }
+        
+        .online-users {
+            background: white;
+            border: 1px solid #e9ecef;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 40px;
+        }
+        
+        .online-title {
+            color: #333;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f8f9fa;
+        }
+        
+        .user-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .user-badge {
+            background: #E1BEE7;
+            color: #7B1FA2;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.9em;
+        }
+        
+        @media (max-width: 768px) {
+            .forum-categories {
+                grid-template-columns: 1fr;
+            }
+            
+            .forum-hero {
+                padding: 40px 20px;
+            }
+            
+            .forum-actions {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .search-box {
+                max-width: 100%;
+            }
+            
+            .thread-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .thread-stats {
+                text-align: left;
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="forum-container header-content">
+            <a href="index.html" class="logo">AI<span>Skills</span>.is-a.dev</a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="news.html">News</a></li>
+                    <li><a href="python-examples.html">Python Examples</a></li>
+                    <li><a href="articles/article-1.html">AI Basics</a></li>
+                    <li><a href="articles/article-2.html">Machine Learning</a></li>
+                    <li><a href="articles/article-3.html">Deep Learning</a></li>
+                    <li><a href="articles/article-4.html">AI Tools</a></li>
+                    <li><a href="articles/article-5.html">Career Guide</a></li>
+                    <li><a href="forum.html">Forum</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Forum Hero -->
+    <section class="forum-hero">
+        <div class="forum-container">
+            <h1>AI Learning Forum</h1>
+            <p>Discuss AI learning topics, ask questions, and share experiences with the community</p>
+            <p><strong>Forum for discussion - Content created by our team</strong></p>
+        </div>
+    </section>
+
+    <div class="forum-container">
+        <!-- Forum Stats -->
+        <div class="forum-stats">
+            <div class="stat-item">
+                <span class="stat-number">5,071,413</span>
+                <span class="stat-label">Total Posts</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">417,305</span>
+                <span class="stat-label">Total Threads</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">301,045</span>
+                <span class="stat-label">Registered Members</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">8,321</span>
+                <span class="stat-label">Most Online</span>
+            </div>
+        </div>
+
+        <!-- Forum Actions -->
+        <div class="forum-actions">
+            <div class="search-box">
+                <input type="text" placeholder="Search forum topics...">
+            </div>
+            <button class="new-thread-btn">+ New Thread</button>
+        </div>
+
+        <!-- Forum Categories -->
+        <div class="forum-categories">
+            <!-- Category 1: AI Basics -->
+            <div class="forum-category">
+                <div class="category-header">
+                    <div class="category-icon">🤖</div>
+                    <div class="category-title">
+                        <h3>AI Basics Discussion</h3>
+                        <p>Discuss fundamental AI concepts and beginner questions</p>
+                    </div>
+                </div>
+                
+                <div class="thread-list">
+                    <div class="thread-item">
+                        <div class="thread-icon">📚</div>
+                        <div class="thread-content">
+                            <div class="thread-title">What's the best way to start learning AI?</div>
+                            <div class="thread-meta">Started by: AI_Learner • 2 hours ago</div>
+                        </div>
+                        <div class="thread-stats">
+                            <span class="thread-count">42</span>
+                            <span class="thread-label">replies</span>
+                        </div>
+                    </div>
+                    
+                    <div class="thread-item">
+                        <div class="thread-icon">❓</div>
+                        <div class="thread-content">
+                            <div class="thread-title">Difference between AI, ML, and Deep Learning?</div>
+                            <div class="thread-meta">Started by: CuriousMind • 1 day ago</div>
+                        </div>
+                        <div class="thread-stats">
+                            <span class="thread-count">18</span>
+                            <span class="thread-label">replies</span>
+                        </div>
+                    </div>
+                    
+                    <div class="thread-item">
+                        <div class="thread-icon">💡</div>
+                        <div class="thread-content">
+                            <div class="thread-title">Real-world AI applications for beginners</div>
+                            <div class="thread-meta">Started by: TechEnthusiast • 3 days ago</div>
+                        </div>
+                        <div class="thread-stats">
+                            <span class="thread-count">56</span>
+                            <span class="thread-label">replies</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <a href="#" class="btn">View All Threads</a>
+            </div>
+
+            <!-- Category 2: Machine Learning -->
+            <div class="forum-category">
+                <div class="category-header">
+                    <div class="category-icon">🧠</div>
+                    <div class="category-title">
+                        <h3>Machine Learning Forum</h3>
+                        <p>Discuss ML algorithms, models, and implementations</p>
+                    </div>
+                </div>
+                
+                <div class="thread-list">
+                    <div class="thread-item">
+                        <div class="thread-icon">⚙️</div>
+                        <div class="thread-content">
+                            <div class="thread-title">Which ML algorithm for classification problems?</div>
+                            <div class="thread-meta">Started by: DataScientist • 5 hours ago</div>
+                        </div>
+                        <div class="thread-stats">
+                            <span class="thread-count">27</span>
+                            <span class="thread-label">replies</span>
+                        </div>
+                    </div>
+                    
+                    <div class="thread-item">
+                        <div class="thread-icon">📊</div>
+                        <div class="thread-content">
+                            <div class="thread-title">Data preprocessing best practices</div>
+                            <div class="thread-meta">Started by: ML_Engineer • 2 days ago</div>
+                        </div>
+                        <div class="thread-stats">
+                            <span class="thread-count">34</span>
+                            <span class="thread-label">replies</span>
+                        </div>
+                    </div>
+                    
+                    <div class="thread-item">
+                        <div class="thread-icon">🔍</div>
+                        <div class="thread-content">
+                            <div class="thread-title">Model evaluation metrics comparison</div>
+                            <div class="thread-meta">Started by: AnalyticsPro • 4 days ago</div>
+                        </div>
+                        <div class="thread-stats">
+                            <span class="thread-count">41</span>
+                            <span class="thread-label">replies</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <a href="#" class="btn">View All Threads</a>
+            </div>
+
+            <!-- Category 3: Deep Learning -->
+            <div class="forum-category">
+                <div class="category-header">
+                    <div class="category-icon">🤯</div>
+                    <div class="category-title">
+                        <h3>Deep Learning Discussions</h3>
+                        <p>Neural networks, CNNs, RNNs, Transformers</p>
+                    </div>
+                </div>
+                
+                <div class="thread-list">
+                    <div class="thread-item">
+                        <div class="thread-icon">🧬</div>
+                        <div class="thread-content">
+                            <div class="thread-title">Building your first neural network</div>
+                            <div class="thread-meta">Started by: DL_Newbie • 8 hours ago</div>
+                        </div>
+                        <div class="thread-stats">
+                            <span class="thread-count">23</span>
+                            <span class="thread-label">replies</span>
+                        </div>
+                    </div>
+                    
+                    <div class="thread-item">
+                        <div class="thread-icon">🎯</div>
+                        <div class="thread-content">
+                            <div class="thread-title">CNN architectures comparison</div>
+                            <div class="thread-meta">Started by: VisionExpert • 1 day ago</div>
+                        </div>
+                        <div class="thread-stats">
+                            <span class="thread-count">38</span>
+                            <span class="thread-label">replies</span>
+                        </div>
+                    </div>
+                    
+                    <div class="thread-item">
+                        <div class="thread-icon">🚀</div>
+                        <div class="thread-content">
+                            <div class="thread-title">Transformer models for NLP tasks</div>
+                            <div class="thread-meta">Started by: NLP_Researcher • 3 days ago</div>
+                        </div>
+                        <div class="thread-stats">
+                            <span class="thread-count">52</span>
+                            <span class="thread-label">replies</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <a href="#" class="btn">View All Threads</a>
+            </div>
+
+            <!-- Category 4: Python & Coding -->
+            <div class="forum-category">
+                <div class="category-header">
+                    <div class="category-icon">🐍</div>
+                    <div class="category-title">
+                        <h3>Python & Coding Help</h3>
+                        <p>Python questions, code reviews, debugging help</p>
+                    </div>
+                </div>
+                
+                <div class="thread-list">
+                    <div class="thread-item">
+                        <div class="thread-icon">💻</div>
+                        <div class="thread-content">
+                            <div class="thread-title">Python environment setup issues</div>
+                            <div class="thread-meta">Started by: CodingBeginner • 3 hours ago</div>
+                        </div>
+                        <div class="thread-stats">
+                            <span class="thread-count">15</span>
+                            <span class="thread-label">replies</span>
+                        </div>
+                    </div>
+                    
+                    <div class="thread-item">
+                        <div class="thread-icon">🔧</div>
+                        <div class="thread-content">
+                            <div class="thread-title">TensorFlow vs PyTorch for beginners</div>
+                            <div class="thread-meta">Started by: FrameworkChooser • 1 day ago</div>
+                        </div>
+                        <div class="thread-stats">
+                            <span class="thread-count">29</span>
+                            <span class="thread-label">replies</span>
+                        </div>
+                    </div>
+                    
+                    <div class="thread-item">
+                        <div class="thread-icon">🐛</div>
+                        <div class="thread-content">
+                            <div class="thread-title">Debugging common AI code errors</div>
+                            <div class="thread-meta">Started by: BugHunter • 2 days ago</div>
+                        </div>
+                        <div class="thread-stats">
+                            <span class="thread-count">31</span>
+                            <span class="thread-label">replies</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <a href="#" class="btn">View All Threads</a>
+            </div>
+
+            <!-- Category 5: AI Tools & Resources -->
+            <div class="forum-category">
+                <div class="category-header">
+                    <div class="category-icon">🛠️</div>
+                    <div class="category-title">
+                        <h3>AI Tools & Resources</h3>
+                        <p>Discuss AI tools, libraries, and learning resources</p>
+                    </div>
+                </div>
+                
+                <div class="thread-list">
+                    <div class="thread-item">
+                        <div class="thread-icon">🔍</div>
+                        <div class="thread-content">
+                            <div class="thread-title">Best free AI tools for students</div>
+                            <div class="thread-meta">Started by: StudentAI • 6 hours ago</div>
+                        </div>
+                        <div class="thread-stats">
+                            <span class="thread-count">19</span>
+                            <span class="thread-label">replies</span>
+                        </div>
+                    </div>
+                    
+                    <div class="thread-item">
+                        <div class="thread-icon">📚</div>
+                        <div class="thread-content">
+                            <div class="thread-title">Recommended AI learning platforms</div>
+                            <div class="thread-meta">Started by: SelfLearner • 1 day ago</div>
+                        </div>
+                        <div class="thread-stats">
+                            <span class="thread-count">24</span>
+                            <span class="thread-label">replies</span>
+                        </div>
+                    </div>
+                    
+                    <div class="thread-item">
+                        <div class="thread-icon">💾</div>
+                        <div class="thread-content">
+                            <div class="thread-title">Datasets for AI projects</div>
+                            <div class="thread-meta">Started by: DataCollector • 3 days ago</div>
+                        </div>
+                        <div class="thread-stats">
+                            <span class="thread-count">37</span>
+                            <span class="thread-label">replies</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <a href="#" class="btn">View All Threads</a>
+            </div>
+
+            <!-- Category 6: Career & Jobs -->
+            <div class="forum-category">
+                <div class="category-header">
+                    <div class="category-icon">💼</div>
+                    <div class="category-title">
+                        <h3>AI Career & Jobs</h3>
+                        <p>Career advice, job opportunities, interview prep</p>
+                    </div>
+                </div>
+                
+                <div class="thread-list">
+                    <div class="thread-item">
+                        <div class="thread-icon">🎓</div>
+                        <div class="thread-content">
+                            <div class="thread-title">AI career paths for beginners</div>
+                            <div class="thread-meta">Started by: CareerChanger • 4 hours ago</div>
+                        </div>
+                        <div class="thread-stats">
+                            <span class="thread-count">22</span>
+                            <span class="thread-label">replies</span>
+                        </div>
+                    </div>
+                    
+                    <div class="thread-item">
+                        <div class="thread-icon">📝</div>
+                        <div class="thread-content">
+                            <div class="thread-title">AI interview questions and answers</div>
+                            <div class="thread-meta">Started by: JobSeeker • 2 days ago</div>
+                        </div>
+                        <div class="thread-stats">
+                            <span class="thread-count">45</span>
+                            <span class="thread-label">replies</span>
+                        </div>
+                    </div>
+                    
+                    <div class="thread-item">
+                        <div class="thread-icon">🚀</div>
+                        <div class="thread-content">
+                            <div class="thread-title">Building an AI portfolio</div>
+                            <div class="thread-meta">Started by: PortfolioBuilder • 5 days ago</div>
+                        </div>
+                        <div class="thread-stats">
+                            <span class="thread-count">33</span>
+                            <span class="thread-label">replies</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <a href="#" class="btn">View All Threads</a>
+            </div>
+        </div>
+
+        <!-- Online Users -->
+        <div class="online-users">
+            <h3 class="online-title">👥 Currently Online (42 users)</h3>
+            <div class="user-list">
+                <span class="user-badge">AI_Expert</span>
+                <span class="user-badge">ML_Newbie</span>
+                <span class="user-badge">PythonPro</span>
+                <span class="user-badge">DataScienceFan</span>
+                <span class="user-badge">NLP_Researcher</span>
+                <span class="user-badge">VisionAI</span>
+                <span class="user-badge">CareerAdvice</span>
+                <span class="user-badge">Student123</span>
+                <span class="user-badge">TechEnthusiast</span>
+                <span class="user-badge">CodeReviewer</span>
+                <span class="user-badge">+32 more</span>
+            </div>
+        </div>
+
+        <!-- Forum Rules -->
+        <div class="forum-category" style="background: #f8f9fa;">
+            <div class="category-header">
+                <div class="category-icon">📜</div>
+                <div class="category-title">
+                    <h3>Forum Rules & Guidelines</h3>
+                    <p>Please read before posting</p>
+                </div>
+            </div>
+            
+            <div style="margin: 20px 0;">
+                <ul style="color: #666; line-height: 1.6;">
+                    <li><strong>✅ Be respectful</strong> - No personal attacks or harassment</li>
+                    <li><strong>✅ Stay on topic</strong> - Keep discussions relevant to AI learning</li>
+                    <li><strong>✅ No spam</strong> - No promotional posts or advertisements</li>
+                    <li><strong>✅ Help others</strong> - Share knowledge and be supportive</li>
+                    <li><strong>✅ Use proper sections</strong> - Post in the correct category</li>
+                    <li><strong>✅ Search first</strong> - Check if your question was already answered</li>
+                    <li><strong>✅ No illegal content</strong> - Follow all applicable laws</li>
+                </ul>
+            </div>
+            
+            <p style="color: #666; font-size: 0.9em;">
+                <strong>Note:</strong> This forum is for discussion only. Educational content is created by our team on other pages.
+            </p>
+        </div>
+    </div>
+
+    <footer>
+        <div class="forum-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>AI Education Hub</h3>
+                    <p><strong>Content:</strong> Created by our team</p>
+                    <p><strong>Forum:</strong> Community discussion</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Forum Categories</h3>
+                    <ul>
+                        <li><a href="#">AI Basics</a></li>
+                        <li><a href="#">Machine Learning</a></li>
+                        <li><a href="#">Deep Learning</a></li>
+                        <li><a href="#">Python Help</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="news.html">News</a></li>
+                        <li><a href="python-examples.html">Python Examples</a></li>
+                        <li><a href="forum.html">Forum</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2026 AI Education Hub - Learning Forum</p>
+                <p><strong>Forum for discussion - Content created by our team</strong></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Forum functionality
+        document.querySelector('.new-thread-btn').addEventListener('click', function() {
+            alert('New thread functionality would open a form in a real forum. This is a static demo.');
+        });
+        
+        document.querySelector('.search-box input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                const query = this.value.trim();
+                if (query) {
+                    alert(`Searching for: "${query}"\nIn a real forum, this would show search results.`);
+                }
+            }
+        });
+        
+        // Thread click functionality
+        document.querySelectorAll('.thread-title').forEach(title => {
+            title.style.cursor = 'pointer';
+            title.addEventListener('click', function() {
+                const threadText = this.textContent;
+                alert(`Opening thread: "${threadText}"\nIn a real forum, this would show the full thread with replies.`);
+            });
+        });
+        
+        // Category click functionality
+        document.querySelectorAll('.category-title h3').forEach(category => {
+            category.style.cursor = 'pointer';
+            category.addEventListener('click', function() {
+                const categoryName = this.textContent;
+                alert(`Opening category: "${categoryName}"\nIn a real forum, this would show all threads in this category.`);
+            });
+        });
+    </script>
+</body>
+</html>
